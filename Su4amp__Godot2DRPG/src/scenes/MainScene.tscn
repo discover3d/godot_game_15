@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://dq1ek4lyx7qtv"]
+
+[ext_resource type="PackedScene" uid="uid://chf3qgi0e7mv3" path="res://src/scenes/Terrain.tscn" id="1_klm17"]
+[ext_resource type="PackedScene" uid="uid://c6l01byklqan3" path="res://src/scenes/player.tscn" id="1_uyvln"]
+[ext_resource type="PackedScene" uid="uid://bkwvc8r0501fe" path="res://src/scenes/baú.tscn" id="3_3ki8d"]
+
+[node name="MainScene" type="Node2D"]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Terrain" parent="." instance=ExtResource("1_klm17")]
+
+[node name="Baú" parent="." instance=ExtResource("3_3ki8d")]
+position = Vector2(413, 298)
+
+[node name="Player" parent="." instance=ExtResource("1_uyvln")]
+position = Vector2(455, 292)
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+position = Vector2(1, -4)
+zoom = Vector2(4, 4)

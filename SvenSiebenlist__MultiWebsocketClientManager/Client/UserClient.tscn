@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://psk5ldurs2ea"]
+
+[ext_resource type="Script" path="res://Client/UserClient.gd" id="1_j3ndf"]
+[ext_resource type="PackedScene" uid="uid://cw5bkmghxj6mr" path="res://Client/MiniMap/MiniMap.tscn" id="2_fc8kq"]
+
+[node name="UserClient" type="Window"]
+script = ExtResource("1_j3ndf")
+
+[node name="MiniMap" parent="." instance=ExtResource("2_fc8kq")]
+unique_name_in_owner = true

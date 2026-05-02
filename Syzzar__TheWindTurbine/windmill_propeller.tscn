@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://drpdm4wufqitx"]
+
+[ext_resource type="PackedScene" uid="uid://b73dlrkp7ljj3" path="res://blender meshes/windmill_propeller.blend" id="1_dqods"]
+[ext_resource type="Material" uid="uid://djb4i2wdssyjx" path="res://psx.tres" id="2_1pa8a"]
+
+[node name="windmill_propeller" instance=ExtResource("1_dqods")]
+
+[node name="Cube_005" parent="." index="0"]
+surface_material_override/0 = ExtResource("2_1pa8a")

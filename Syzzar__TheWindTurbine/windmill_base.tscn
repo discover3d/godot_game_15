@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://dw80o8i6q7wk6"]
+
+[ext_resource type="PackedScene" uid="uid://bw5hutl88uvp0" path="res://blender meshes/windmill_base.blend" id="1_ydy3p"]
+[ext_resource type="Material" uid="uid://djb4i2wdssyjx" path="res://psx.tres" id="2_4olgx"]
+
+[node name="windmill_base" instance=ExtResource("1_ydy3p")]
+
+[node name="Cylinder_004" parent="." index="0"]
+surface_material_override/0 = ExtResource("2_4olgx")

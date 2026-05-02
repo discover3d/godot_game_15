@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://bjmyhxmvss08f"]
+
+[ext_resource type="PackedScene" uid="uid://btctl4pv3b7w0" path="res://blender meshes/Turbine.blend" id="1_jo65h"]
+[ext_resource type="Material" uid="uid://djb4i2wdssyjx" path="res://psx.tres" id="2_fylfp"]
+
+[node name="Turbine" instance=ExtResource("1_jo65h")]
+
+[node name="Main body" parent="." index="2"]
+surface_material_override/0 = ExtResource("2_fylfp")

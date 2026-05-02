@@ -1,0 +1,124 @@
+[gd_scene load_steps=2 format=3 uid="uid://b8jxk7q2m4n3p"]
+
+[ext_resource type="Script" path="res://tools/dialogue_creator/DialogueCreator.gd" id="1_DialogueCreator"]
+
+[node name="DialogueCreator" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_DialogueCreator")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HeaderPanel" type="Panel" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/HeaderPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DialogueNameLineEdit" type="LineEdit" parent="VBoxContainer/HeaderPanel/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "new_dialogue"
+placeholder_text = "Dialogue ID"
+
+[node name="LoadButton" type="Button" parent="VBoxContainer/HeaderPanel/HBoxContainer"]
+layout_mode = 2
+text = "Load"
+
+[node name="SaveButton" type="Button" parent="VBoxContainer/HeaderPanel/HBoxContainer"]
+layout_mode = 2
+text = "Save"
+
+[node name="ExportButton" type="Button" parent="VBoxContainer/HeaderPanel/HBoxContainer"]
+layout_mode = 2
+text = "Export JSON"
+
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="SequencesContainer" type="VBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="SequencesLabel" type="Label" parent="VBoxContainer/SequencesContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Sequences:"
+
+[node name="AddSequenceButton" type="Button" parent="VBoxContainer/SequencesContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Add Sequence"
+
+[node name="SequencesScrollContainer" type="ScrollContainer" parent="VBoxContainer/SequencesContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="SequencesList" type="VBoxContainer" parent="VBoxContainer/SequencesContainer/SequencesScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PreviewPanel" type="Panel" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PreviewVBox" type="VBoxContainer" parent="VBoxContainer/PreviewPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PreviewLabel" type="Label" parent="VBoxContainer/PreviewPanel/PreviewVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Preview:"
+
+[node name="PreviewButtons" type="HBoxContainer" parent="VBoxContainer/PreviewPanel/PreviewVBox"]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="TestDialogueButton" type="Button" parent="VBoxContainer/PreviewPanel/PreviewVBox/PreviewButtons"]
+layout_mode = 2
+text = "Test Dialogue"
+
+[node name="ShowJSONButton" type="Button" parent="VBoxContainer/PreviewPanel/PreviewVBox/PreviewButtons"]
+layout_mode = 2
+text = "Show JSON"
+
+[node name="PreviewTextEdit" type="TextEdit" parent="VBoxContainer/PreviewPanel/PreviewVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+placeholder_text = "JSON preview will appear here..."
+editable = false

@@ -1,0 +1,76 @@
+[gd_scene load_steps=11 format=3 uid="uid://c51x5xmevkkn0"]
+
+[ext_resource type="PackedScene" uid="uid://dw80o8i6q7wk6" path="res://windmill_base.tscn" id="1_twd13"]
+[ext_resource type="PackedScene" uid="uid://drpdm4wufqitx" path="res://windmill_propeller.tscn" id="2_a4mrb"]
+[ext_resource type="Script" path="res://blender meshes/windmill_propeller_anim.gd" id="3_p165f"]
+
+[sub_resource type="Animation" id="Animation_vuy10"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_52vky"]
+resource_name = "propeller_anim"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 6.28319)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_tkkit"]
+_data = {
+"RESET": SubResource("Animation_vuy10"),
+"propeller_anim": SubResource("Animation_52vky")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8dwnp"]
+animation = &"propeller_anim"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_7wkv2"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ujmt5"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_vgfos"]
+states/End/position = Vector2(766, 91)
+states/Start/position = Vector2(305, 91)
+states/propeller_anim/node = SubResource("AnimationNodeAnimation_8dwnp")
+states/propeller_anim/position = Vector2(543, 91)
+transitions = ["propeller_anim", "End", SubResource("AnimationNodeStateMachineTransition_7wkv2"), "Start", "propeller_anim", SubResource("AnimationNodeStateMachineTransition_ujmt5")]
+graph_offset = Vector2(-49, 5)
+
+[node name="windmill" type="Node3D"]
+
+[node name="windmill_base" parent="." instance=ExtResource("1_twd13")]
+
+[node name="windmill_propeller" parent="." instance=ExtResource("2_a4mrb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 29.1477, 1.85339)
+script = ExtResource("3_p165f")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="windmill_propeller"]
+libraries = {
+"": SubResource("AnimationLibrary_tkkit")
+}
+
+[node name="AnimationTree" type="AnimationTree" parent="windmill_propeller"]
+tree_root = SubResource("AnimationNodeStateMachine_vgfos")
+anim_player = NodePath("../AnimationPlayer")

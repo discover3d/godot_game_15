@@ -1,0 +1,226 @@
+[gd_scene load_steps=15 format=3 uid="uid://ddb4dcrxme5s0"]
+
+[ext_resource type="Shader" path="res://shaders/PSXpostprocessing.gdshader" id="1_x3fao"]
+[ext_resource type="Material" uid="uid://djb4i2wdssyjx" path="res://psx.tres" id="2_m3jma"]
+[ext_resource type="PackedScene" uid="uid://cdk6hwb4hi2wc" path="res://Player/player.tscn" id="3_2snh3"]
+[ext_resource type="PackedScene" uid="uid://c51x5xmevkkn0" path="res://windmill.tscn" id="3_2v26b"]
+[ext_resource type="ArrayMesh" uid="uid://d8mq08ethmu7" path="res://blender meshes/sphere.obj" id="4_0vf4i"]
+[ext_resource type="PackedScene" uid="uid://bjmyhxmvss08f" path="res://turbine.tscn" id="4_ta3ca"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_uxlj1"]
+shader = ExtResource("1_x3fao")
+shader_parameter/enabled = true
+shader_parameter/dithering = true
+shader_parameter/colors = 8
+shader_parameter/dither_size = 1
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_g6lqv"]
+sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+ground_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+
+[sub_resource type="Sky" id="Sky_75ivv"]
+sky_material = SubResource("ProceduralSkyMaterial_g6lqv")
+
+[sub_resource type="Environment" id="Environment_ycnak"]
+background_mode = 1
+background_color = Color(0.0588235, 0.0588235, 0.0588235, 1)
+sky = SubResource("Sky_75ivv")
+tonemap_mode = 2
+fog_light_color = Color(0.356863, 0.282353, 0.223529, 1)
+fog_light_energy = 0.3
+fog_sun_scatter = 0.05
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_0vn1t"]
+emission_shape = 3
+emission_box_extents = Vector3(15, 0.5, 15)
+direction = Vector3(0, -1, 0)
+spread = 2.53
+initial_velocity_min = 15.0
+initial_velocity_max = 15.0
+scale_min = 2.0
+scale_max = 3.0
+
+[sub_resource type="Curve" id="Curve_u8524"]
+max_value = 0.1
+_data = [Vector2(1e-05, 0), 0.0, 0.0, 0, 0, Vector2(0.799539, 0.0789474), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w27ij"]
+cull_mode = 2
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
+[sub_resource type="RibbonTrailMesh" id="RibbonTrailMesh_0j187"]
+material = SubResource("StandardMaterial3D_w27ij")
+curve = SubResource("Curve_u8524")
+
+[node name="World" type="Node3D"]
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="."]
+material = SubResource("ShaderMaterial_uxlj1")
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer"]
+handle_input_locally = false
+size = Vector2i(448, 256)
+size_2d_override = Vector2i(1920, 1080)
+render_target_update_mode = 4
+
+[node name="Spatial" type="Node3D" parent="SubViewportContainer/SubViewport"]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="SubViewportContainer/SubViewport/Spatial"]
+use_collision = true
+size = Vector3(32, 0.002, 32)
+material = ExtResource("2_m3jma")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="SubViewportContainer/SubViewport/Spatial"]
+environment = SubResource("Environment_ycnak")
+
+[node name="Environment" type="Node3D" parent="SubViewportContainer/SubViewport/Spatial"]
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="SubViewportContainer/SubViewport/Spatial/Environment"]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0, 0, 0, 1, 0, 0.5, -16)
+use_collision = true
+size = Vector3(32, 4, 1)
+material = ExtResource("2_m3jma")
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="SubViewportContainer/SubViewport/Spatial/Environment"]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0, 0, 0, 1, 0, 0.5, 16)
+use_collision = true
+size = Vector3(32, 4, 1)
+material = ExtResource("2_m3jma")
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="SubViewportContainer/SubViewport/Spatial/Environment"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 0.5, 0, 1, 0, -4.37114e-08, 16, 0.5, 0)
+use_collision = true
+size = Vector3(32, 4, 1)
+material = ExtResource("2_m3jma")
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="SubViewportContainer/SubViewport/Spatial/Environment"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 0.5, 0, 1, 0, -4.37114e-08, -16, 0.5, -1.39876e-06)
+use_collision = true
+size = Vector3(32, 4, 1)
+material = ExtResource("2_m3jma")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="SubViewportContainer/SubViewport/Spatial"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 29, -31)
+light_color = Color(1, 0.152941, 0.109804, 1)
+light_energy = 16.0
+light_volumetric_fog_energy = 0.0
+light_size = 1.0
+shadow_enabled = true
+omni_range = 31.0
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="SubViewportContainer/SubViewport/Spatial"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 216, -29)
+light_color = Color(1, 0.152941, 0.109804, 1)
+light_energy = 100.0
+light_volumetric_fog_energy = 2.0
+light_size = 10.0
+shadow_enabled = true
+omni_range = 137.0
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="SubViewportContainer/SubViewport/Spatial"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 26, 2)
+light_color = Color(1, 0.152941, 0.109804, 1)
+light_energy = 4.478
+light_volumetric_fog_energy = 2.0
+light_size = 10.0
+shadow_enabled = true
+omni_range = 137.0
+
+[node name="Turbine" parent="SubViewportContainer/SubViewport/Spatial" instance=ExtResource("4_ta3ca")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -120)
+
+[node name="windmills" type="Node3D" parent="SubViewportContainer/SubViewport/Spatial"]
+
+[node name="windmill" parent="SubViewportContainer/SubViewport/Spatial/windmills" instance=ExtResource("3_2v26b")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -48, 0, -16)
+
+[node name="windmill25" parent="SubViewportContainer/SubViewport/Spatial/windmills" instance=ExtResource("3_2v26b")]
+transform = Transform3D(1, 0, 1.74846e-07, 0, 1, 0, -1.74846e-07, 0, 1, -8.74228e-06, 0, -40)
+
+[node name="windmill2" parent="SubViewportContainer/SubViewport/Spatial/windmills" instance=ExtResource("3_2v26b")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -48, 0, 8)
+
+[node name="windmill3" parent="SubViewportContainer/SubViewport/Spatial/windmills" instance=ExtResource("3_2v26b")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -48, 0, 32)
+
+[node name="windmill4" parent="SubViewportContainer/SubViewport/Spatial/windmills" instance=ExtResource("3_2v26b")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -48, 0, 56)
+
+[node name="windmill5" parent="SubViewportContainer/SubViewport/Spatial/windmills" instance=ExtResource("3_2v26b")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -48, 0, 80)
+
+[node name="windmill6" parent="SubViewportContainer/SubViewport/Spatial/windmills" instance=ExtResource("3_2v26b")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -48, 0, 104)
+
+[node name="windmill7" parent="SubViewportContainer/SubViewport/Spatial/windmills" instance=ExtResource("3_2v26b")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -48, 0, 128)
+
+[node name="windmill8" parent="SubViewportContainer/SubViewport/Spatial/windmills" instance=ExtResource("3_2v26b")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -48, 0, 152)
+
+[node name="windmill9" parent="SubViewportContainer/SubViewport/Spatial/windmills" instance=ExtResource("3_2v26b")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -48, 0, 176)
+
+[node name="windmill10" parent="SubViewportContainer/SubViewport/Spatial/windmills" instance=ExtResource("3_2v26b")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -48, 0, 200)
+
+[node name="windmill11" parent="SubViewportContainer/SubViewport/Spatial/windmills" instance=ExtResource("3_2v26b")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -48, 0, 224)
+
+[node name="windmill12" parent="SubViewportContainer/SubViewport/Spatial/windmills" instance=ExtResource("3_2v26b")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -48, 0, 248)
+
+[node name="windmill13" parent="SubViewportContainer/SubViewport/Spatial/windmills" instance=ExtResource("3_2v26b")]
+transform = Transform3D(1.31134e-07, 0, -1, 0, 1, 0, 1, 0, 1.31134e-07, 48, 0, -16)
+
+[node name="windmill14" parent="SubViewportContainer/SubViewport/Spatial/windmills" instance=ExtResource("3_2v26b")]
+transform = Transform3D(1.31134e-07, 0, -1, 0, 1, 0, 1, 0, 1.31134e-07, 48, 0, 8)
+
+[node name="windmill15" parent="SubViewportContainer/SubViewport/Spatial/windmills" instance=ExtResource("3_2v26b")]
+transform = Transform3D(1.31134e-07, 0, -1, 0, 1, 0, 1, 0, 1.31134e-07, 48, 0, 32)
+
+[node name="windmill16" parent="SubViewportContainer/SubViewport/Spatial/windmills" instance=ExtResource("3_2v26b")]
+transform = Transform3D(1.31134e-07, 0, -1, 0, 1, 0, 1, 0, 1.31134e-07, 48, 0, 56)
+
+[node name="windmill17" parent="SubViewportContainer/SubViewport/Spatial/windmills" instance=ExtResource("3_2v26b")]
+transform = Transform3D(1.31134e-07, 0, -1, 0, 1, 0, 1, 0, 1.31134e-07, 48, 0, 80)
+
+[node name="windmill18" parent="SubViewportContainer/SubViewport/Spatial/windmills" instance=ExtResource("3_2v26b")]
+transform = Transform3D(1.31134e-07, 0, -1, 0, 1, 0, 1, 0, 1.31134e-07, 48, 0, 104)
+
+[node name="windmill19" parent="SubViewportContainer/SubViewport/Spatial/windmills" instance=ExtResource("3_2v26b")]
+transform = Transform3D(1.31134e-07, 0, -1, 0, 1, 0, 1, 0, 1.31134e-07, 48, 0, 128)
+
+[node name="windmill20" parent="SubViewportContainer/SubViewport/Spatial/windmills" instance=ExtResource("3_2v26b")]
+transform = Transform3D(1.31134e-07, 0, -1, 0, 1, 0, 1, 0, 1.31134e-07, 48, 0, 152)
+
+[node name="windmill21" parent="SubViewportContainer/SubViewport/Spatial/windmills" instance=ExtResource("3_2v26b")]
+transform = Transform3D(1.31134e-07, 0, -1, 0, 1, 0, 1, 0, 1.31134e-07, 48, 0, 176)
+
+[node name="windmill22" parent="SubViewportContainer/SubViewport/Spatial/windmills" instance=ExtResource("3_2v26b")]
+transform = Transform3D(1.31134e-07, 0, -1, 0, 1, 0, 1, 0, 1.31134e-07, 48, 0, 200)
+
+[node name="windmill23" parent="SubViewportContainer/SubViewport/Spatial/windmills" instance=ExtResource("3_2v26b")]
+transform = Transform3D(1.31134e-07, 0, -1, 0, 1, 0, 1, 0, 1.31134e-07, 48, 0, 224)
+
+[node name="windmill24" parent="SubViewportContainer/SubViewport/Spatial/windmills" instance=ExtResource("3_2v26b")]
+transform = Transform3D(1.31134e-07, 0, -1, 0, 1, 0, 1, 0, 1.31134e-07, 48, 0, 248)
+
+[node name="Player" parent="SubViewportContainer/SubViewport/Spatial" instance=ExtResource("3_2snh3")]
+camera_sens = 8.0
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="SubViewportContainer/SubViewport/Spatial"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 33)
+visibility_aabb = AABB(-10, -10, -10, 20, 20, 20)
+process_material = SubResource("ParticleProcessMaterial_0vn1t")
+draw_pass_1 = SubResource("RibbonTrailMesh_0j187")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/Spatial"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 11)
+mesh = ExtResource("4_0vf4i")
+skeleton = NodePath("../../../..")
+surface_material_override/0 = ExtResource("2_m3jma")

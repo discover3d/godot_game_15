@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://djb4i2wdssyjx"]
+
+[ext_resource type="Shader" path="res://shaders/PSXJitter.gdshader" id="1_ve0aq"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_ve0aq")
+shader_parameter/affine_mapping = true
+shader_parameter/alpha_scissor = 0.0
+shader_parameter/jitter = 0.85
+shader_parameter/resolution = Vector2i(320, 240)

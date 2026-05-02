@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://bkwvc8r0501fe"]
+
+[ext_resource type="Texture2D" uid="uid://c87jismqyp2mb" path="res://src/assets/Outdoor decoration/Chest.png" id="1_5qixu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rfb8c"]
+size = Vector2(14, 12)
+
+[node name="Baú" type="Node2D"]
+
+[node name="Chest" type="Sprite2D" parent="."]
+texture = ExtResource("1_5qixu")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Chest"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Chest/StaticBody2D"]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_rfb8c")

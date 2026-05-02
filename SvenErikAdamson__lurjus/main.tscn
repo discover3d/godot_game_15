@@ -1,0 +1,14 @@
+[gd_scene load_steps=4 format=3 uid="uid://m6swm53s0jbl"]
+
+[ext_resource type="Script" uid="uid://b45op1se13jwy" path="res://src/scheduler.gd" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://ru03phslkc6" path="res://src/game.gd" id="1_h2yge"]
+[ext_resource type="Script" uid="uid://rsy6f5e5nr3j" path="res://src/input_handler.gd" id="2_h2yge"]
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_h2yge")
+
+[node name="InputHandler" type="Node" parent="."]
+script = ExtResource("2_h2yge")
+
+[node name="Scheduler" type="Node" parent="."]
+script = ExtResource("1_0xm2m")

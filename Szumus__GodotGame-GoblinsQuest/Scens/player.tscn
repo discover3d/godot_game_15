@@ -1,0 +1,120 @@
+[gd_scene load_steps=17 format=3 uid="uid://cwkb102vyswni"]
+
+[ext_resource type="Script" path="res://Scripts/player_movement.gd" id="1_iohj6"]
+[ext_resource type="Texture2D" uid="uid://cev0hf3ecu8bd" path="res://Assets/Tiny Swords (Update 010)/Factions/Knights/Troops/Warrior/Blue/Warrior_Blue.png" id="1_kf6on"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kx5me"]
+atlas = ExtResource("1_kf6on")
+region = Rect2(0, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l4gfq"]
+atlas = ExtResource("1_kf6on")
+region = Rect2(192, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l3c6i"]
+atlas = ExtResource("1_kf6on")
+region = Rect2(384, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kam67"]
+atlas = ExtResource("1_kf6on")
+region = Rect2(576, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ioy55"]
+atlas = ExtResource("1_kf6on")
+region = Rect2(768, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s8nvj"]
+atlas = ExtResource("1_kf6on")
+region = Rect2(960, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6fka2"]
+atlas = ExtResource("1_kf6on")
+region = Rect2(0, 192, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_opt6t"]
+atlas = ExtResource("1_kf6on")
+region = Rect2(192, 192, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o0wbp"]
+atlas = ExtResource("1_kf6on")
+region = Rect2(384, 192, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rmkgc"]
+atlas = ExtResource("1_kf6on")
+region = Rect2(576, 192, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3sb8o"]
+atlas = ExtResource("1_kf6on")
+region = Rect2(768, 192, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_saqph"]
+atlas = ExtResource("1_kf6on")
+region = Rect2(960, 192, 192, 192)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_axeuj"]
+animations = [{
+"frames": [{
+"duration": 1.1,
+"texture": SubResource("AtlasTexture_kx5me")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l4gfq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l3c6i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kam67")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ioy55")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s8nvj")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.2,
+"texture": SubResource("AtlasTexture_6fka2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_opt6t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o0wbp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rmkgc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3sb8o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_saqph")
+}],
+"loop": true,
+"name": &"Move",
+"speed": 12.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cph58"]
+radius = 20.1246
+
+[node name="Player" type="CharacterBody2D"]
+scale = Vector2(0.7, 0.7)
+script = ExtResource("1_iohj6")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(-0.5, 3)
+scale = Vector2(0.994792, 0.96875)
+sprite_frames = SubResource("SpriteFrames_axeuj")
+animation = &"Move"
+autoplay = "Idle"
+frame_progress = 0.5343
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 4.28572)
+shape = SubResource("CircleShape2D_cph58")

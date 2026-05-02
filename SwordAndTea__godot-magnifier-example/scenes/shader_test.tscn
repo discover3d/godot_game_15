@@ -1,0 +1,19 @@
+[gd_scene load_steps=5 format=3 uid="uid://oanxhvhckxxy"]
+
+[ext_resource type="PackedScene" uid="uid://q6anr4ybsch5" path="res://scenes/world.tscn" id="1_im7wb"]
+[ext_resource type="Shader" uid="uid://dafdocij8h0je" path="res://shaders/shader_test.gdshader" id="2_3x27y"]
+[ext_resource type="Script" uid="uid://hpakm2f1ka8j" path="res://scripts/color_rect.gd" id="3_sju7m"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sju7m"]
+shader = ExtResource("2_3x27y")
+shader_parameter/magFactor = 2.0
+
+[node name="ShaderTest" type="Node2D"]
+
+[node name="World" parent="." instance=ExtResource("1_im7wb")]
+
+[node name="MagnifyingLens" type="TextureRect" parent="."]
+material = SubResource("ShaderMaterial_sju7m")
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("3_sju7m")
